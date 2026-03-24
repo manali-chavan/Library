@@ -1,0 +1,181 @@
+{% extends 'myapp/base.html' %}
+
+{% block title %}Book List{% endblock %}
+
+{% block content %}
+
+<style>
+    .container {
+        max-width: 1000px;
+        margin: 40px auto;
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #333;
+    }
+
+    .top-bar {
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 20px;
+    }
+
+    .add-btn {
+        padding: 10px 15px;
+        background-color: #28a745;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .add-btn:hover {
+        background-color: #218838;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+    }
+
+    th {
+        background-color: #4e73df;
+        color: white;
+        padding: 12px;
+    }
+
+    td {
+        padding: 12px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    tr:hover {
+        background-color: #f5f5f5;
+    }
+
+    .status-available {
+        color: green;
+        font-weight: bold;
+    }
+
+    .status-not {
+        color: red;
+        font-weight: bold;
+    }
+
+    .edit-btn {
+        padding: 6px 10px;
+        background-color: #ffc107;
+        color: black;
+        text-decoration: none;
+        border-radius: 4px;
+        margin-right: 5px;
+        font-size: 14px;
+    }
+
+    .delete-btn {
+        padding: 6px 10px;
+        background-color: #dc3545;
+        color: white;
+        text-decoration: none;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+
+    .edit-btn:hover {
+        background-color: #e0a800;
+    }
+
+    .delete-btn:hover {
+        background-color: #c82333;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        table, thead, tbody, th, td, tr {
+            display: block;
+        }
+
+        thead {
+            display: none;
+        }
+
+        tr {
+            margin-bottom: 15px;
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        td {
+            padding: 8px 0;
+            border: none;
+        }
+
+        td::before {
+            content: attr(data-label);
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+    }
+</style>
+
+<div class="container">
+    <h2>📚 Library Book List</h2>
+
+    <div class="top-bar">
+        <a href="{% url 'book_create' %}" class="add-btn">+ Add New Book</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>ISBN</th>
+                <th>Year</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for book in books %}
+            <tr>
+                <td data-label="Title">{{ book.title }}</td>
+                <td data-label="Author">{{ book.author }}</td>
+                <td data-label="ISBN">{{ book.isbn }}</td>
+                <td data-label="Year">{{ book.published_year }}</td>
+                <td data-label="Status">
+                    {% if book.available %}
+                        <span class="status-available">Available</span>
+                    {% else %}
+                        <span class="status-not">Not Available</span>
+                    {% endif %}
+                </td>
+                <td data-label="Actions">
+                    <a href="{% url 'book_update' book.id %}" class="edit-btn">Edit</a>
+                    <a href="{% url 'book_delete' book.id %}" class="delete-btn">Delete</a>
+                </td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="6" style="text-align:center; padding:20px;">
+                    No books available.
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

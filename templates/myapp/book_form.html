@@ -1,0 +1,110 @@
+{% extends 'myapp/base.html' %}
+
+{% block title %}Add / Update Book{% endblock %}
+
+{% block content %}
+
+<style>
+    .form-wrapper {
+        display: flex;
+        justify-content: center;
+        padding: 40px 15px;
+    }
+
+    .form-card {
+        background: white;
+        padding: 35px;
+        width: 100%;
+        max-width: 500px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-card h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #333;
+    }
+
+    form p {
+        margin-bottom: 18px;
+    }
+
+    form label {
+        font-weight: 600;
+        display: block;
+        margin-bottom: 6px;
+        color: #444;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        transition: 0.3s;
+        font-size: 14px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+        border-color: #4e73df;
+        outline: none;
+        box-shadow: 0 0 5px rgba(78, 115, 223, 0.4);
+    }
+
+    .btn-primary {
+        width: 100%;
+        padding: 12px;
+        background-color: #4e73df;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 15px;
+        margin-top: 10px;
+        transition: 0.3s;
+        font-weight: bold;
+    }
+
+    .btn-primary:hover {
+        background-color: #2e59d9;
+    }
+
+    .back-link {
+        display: block;
+        text-align: center;
+        margin-top: 18px;
+        text-decoration: none;
+        color: #4e73df;
+        font-weight: 600;
+    }
+
+    .back-link:hover {
+        text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 576px) {
+        .form-card {
+            padding: 25px;
+        }
+    }
+</style>
+
+<div class="form-wrapper">
+    <div class="form-card">
+        <h2>📘 Add / Update Book</h2>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn-primary">Save Book</button>
+        </form>
+
+        <a href="{% url 'book_list' %}" class="back-link">← Back to List</a>
+    </div>
+</div>
+
+{% endblock %}
+
+
